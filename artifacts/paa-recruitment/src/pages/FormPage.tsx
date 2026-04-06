@@ -62,45 +62,41 @@ export default function FormPage() {
 
   const handleSubmit = () => {
     setIsSubmitting(true);
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setSubmitted(true);
-    }, 1800);
+    setTimeout(() => { setIsSubmitting(false); setSubmitted(true); }, 1600);
   };
 
-  if (submitted) {
-    return <SuccessCard onHome={() => navigate("/")} />;
-  }
+  if (submitted) return <SuccessCard onHome={() => navigate("/")} />;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-blue-950 to-slate-900 text-white">
-      <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-slate-900 to-blue-950 border-b border-white/10 shadow-lg">
-        <div className="max-w-3xl mx-auto px-4 py-3 flex items-center gap-3">
+    <div className="min-h-screen bg-gray-50 text-gray-800">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+        <div className="max-w-3xl mx-auto px-6 py-3 flex items-center gap-3">
           <button
             onClick={() => navigate("/")}
-            className="flex items-center justify-center w-9 h-9 rounded-full bg-white/5 hover:bg-white/10 transition-colors"
+            className="flex items-center justify-center w-8 h-8 rounded-md border border-gray-200 bg-gray-50 hover:bg-gray-100 transition-colors"
           >
-            <ChevronLeft className="w-5 h-5 text-blue-300" />
+            <ChevronLeft className="w-4 h-4 text-gray-500" />
           </button>
-          <div className="flex items-center justify-center w-9 h-9 rounded-full bg-blue-600/20 border border-blue-400/30">
-            <Anchor className="w-4 h-4 text-blue-300" />
+          <div className="flex items-center justify-center w-8 h-8 rounded-md border border-gray-200 bg-gray-50">
+            <Anchor className="w-4 h-4 text-gray-500" />
           </div>
-          <div className="flex-1">
-            <h1 className="text-sm font-bold text-white uppercase tracking-widest leading-tight">
+          <div className="flex-1 min-w-0">
+            <h1 className="text-sm font-semibold text-gray-800 uppercase tracking-widest leading-tight">
               Port Autonome d'Abidjan
             </h1>
-            <p className="text-xs text-blue-300/70">Dossier de candidature — Recrutement 2026</p>
+            <p className="text-xs text-gray-400">Dossier de candidature — Recrutement 2026</p>
           </div>
         </div>
       </header>
 
-      <main className="pt-20 pb-16">
-        <div className="max-w-2xl mx-auto px-4">
+      <main className="pt-16 pb-16">
+        <div className="max-w-2xl mx-auto px-4 py-8">
+
           <div className="mb-8">
-            <div className="relative flex items-center justify-between">
-              <div className="absolute left-0 right-0 top-5 h-0.5 bg-white/10" />
+            <div className="relative flex items-center justify-between px-2">
+              <div className="absolute left-0 right-0 top-4 h-px bg-gray-200" />
               <div
-                className="absolute left-0 top-5 h-0.5 bg-blue-500 transition-all duration-500"
+                className="absolute left-0 top-4 h-px bg-gray-800 transition-all duration-500"
                 style={{ width: `${(currentStep / (STEPS.length - 1)) * 100}%` }}
               />
               {STEPS.map((step, idx) => {
@@ -110,19 +106,23 @@ export default function FormPage() {
                 return (
                   <div key={step.label} className="relative flex flex-col items-center z-10">
                     <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300 ${
+                      className={`w-8 h-8 rounded-full flex items-center justify-center border transition-all duration-300 ${
                         isDone
-                          ? "bg-blue-600 border-blue-600"
+                          ? "bg-gray-800 border-gray-800"
                           : isActive
-                          ? "bg-blue-700 border-blue-400 ring-2 ring-blue-400/30 ring-offset-2 ring-offset-slate-900"
-                          : "bg-slate-800 border-white/10"
+                          ? "bg-white border-gray-800 ring-2 ring-gray-200"
+                          : "bg-white border-gray-300"
                       }`}
                     >
-                      <Icon className={`w-4 h-4 ${isDone || isActive ? "text-white" : "text-white/30"}`} />
+                      <Icon
+                        className={`w-3.5 h-3.5 ${
+                          isDone ? "text-white" : isActive ? "text-gray-800" : "text-gray-300"
+                        }`}
+                      />
                     </div>
                     <span
                       className={`mt-2 text-xs font-medium transition-colors ${
-                        isActive ? "text-white" : isDone ? "text-blue-400" : "text-white/30"
+                        isActive ? "text-gray-900" : isDone ? "text-gray-500" : "text-gray-300"
                       }`}
                     >
                       {step.label}
@@ -133,25 +133,17 @@ export default function FormPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-6 sm:p-8 shadow-xl">
-            {currentStep === 0 && (
-              <StepIdentity data={formData} onChange={updateField} />
-            )}
-            {currentStep === 1 && (
-              <StepAvailability data={formData} onChange={updateField} />
-            )}
-            {currentStep === 2 && (
-              <StepCNPS data={formData} onChange={updateField} />
-            )}
-            {currentStep === 3 && (
-              <StepEngagement data={formData} onChange={updateField} />
-            )}
+          <div className="rounded-lg border border-gray-200 bg-white shadow-sm p-6 sm:p-8">
+            {currentStep === 0 && <StepIdentity data={formData} onChange={updateField} />}
+            {currentStep === 1 && <StepAvailability data={formData} onChange={updateField} />}
+            {currentStep === 2 && <StepCNPS data={formData} onChange={updateField} />}
+            {currentStep === 3 && <StepEngagement data={formData} onChange={updateField} />}
 
-            <div className="flex justify-between mt-8 gap-4">
+            <div className="flex justify-between mt-8 pt-6 border-t border-gray-100 gap-4">
               <button
                 onClick={goPrev}
                 disabled={currentStep === 0}
-                className="flex items-center gap-2 px-6 py-3 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-white font-medium transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                className="flex items-center gap-1.5 px-5 py-2.5 rounded-md border border-gray-200 bg-white hover:bg-gray-50 text-gray-600 text-sm font-medium transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
               >
                 <ChevronLeft className="w-4 h-4" />
                 Précédent
@@ -160,7 +152,7 @@ export default function FormPage() {
               {currentStep < 3 ? (
                 <button
                   onClick={goNext}
-                  className="flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-all shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30"
+                  className="flex items-center gap-1.5 px-5 py-2.5 rounded-md bg-gray-900 hover:bg-gray-700 text-white text-sm font-medium transition-colors shadow-sm"
                 >
                   Suivant
                   <ChevronRight className="w-4 h-4" />
@@ -169,7 +161,7 @@ export default function FormPage() {
                 <button
                   onClick={handleSubmit}
                   disabled={isSubmitting || !formData.confirmAccuracy || !formData.acceptTerms}
-                  className="flex items-center gap-2 px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition-all shadow-lg shadow-emerald-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex items-center gap-1.5 px-6 py-2.5 rounded-md bg-gray-900 hover:bg-gray-700 text-white text-sm font-medium transition-colors shadow-sm disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   {isSubmitting ? (
                     <>
@@ -190,14 +182,14 @@ export default function FormPage() {
             </div>
           </div>
 
-          <div className="mt-6 text-center text-xs text-blue-300/40">
+          <p className="mt-4 text-center text-xs text-gray-400">
             Vos informations sont traitées de manière strictement confidentielle.
-          </div>
+          </p>
         </div>
       </main>
 
-      <footer className="border-t border-white/10 bg-slate-900/80">
-        <div className="max-w-3xl mx-auto px-4 py-4 text-center text-blue-300/40 text-xs">
+      <footer className="border-t border-gray-200 bg-white">
+        <div className="max-w-3xl mx-auto px-6 py-4 text-center text-gray-400 text-xs">
           Contact : supportrecrut@gmail.com &nbsp;·&nbsp; WhatsApp / Wave : 2250767554748
         </div>
       </footer>

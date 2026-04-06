@@ -1,4 +1,3 @@
-import { User } from "lucide-react";
 import { FormData } from "@/pages/FormPage";
 
 interface Props {
@@ -9,24 +8,19 @@ interface Props {
 export default function StepIdentity({ data, onChange }: Props) {
   return (
     <div>
-      <div className="flex items-center gap-3 mb-6">
-        <div className="w-10 h-10 rounded-xl bg-blue-600/20 flex items-center justify-center">
-          <User className="w-5 h-5 text-blue-400" />
-        </div>
-        <div>
-          <h2 className="text-lg font-bold text-white">Identité</h2>
-          <p className="text-sm text-blue-300/60">Étape 1 sur 4 — Informations personnelles</p>
-        </div>
+      <div className="mb-6 pb-5 border-b border-gray-100">
+        <h2 className="text-base font-semibold text-gray-900">Identité</h2>
+        <p className="text-sm text-gray-400 mt-0.5">Étape 1 sur 4 — Informations personnelles</p>
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-4">
         <Field label="ID Employé" required>
           <input
             type="text"
             placeholder="PAA-03-123"
             value={data.employeeId}
             onChange={(e) => onChange("employeeId", e.target.value)}
-            className="input-field"
+            className="field-input"
           />
         </Field>
 
@@ -37,7 +31,7 @@ export default function StepIdentity({ data, onChange }: Props) {
               placeholder="KOUASSI"
               value={data.fullName}
               onChange={(e) => onChange("fullName", e.target.value)}
-              className="input-field"
+              className="field-input"
             />
           </Field>
           <Field label="Prénom" required>
@@ -46,7 +40,7 @@ export default function StepIdentity({ data, onChange }: Props) {
               placeholder="Jean"
               value={data.firstName}
               onChange={(e) => onChange("firstName", e.target.value)}
-              className="input-field"
+              className="field-input"
             />
           </Field>
         </div>
@@ -57,12 +51,14 @@ export default function StepIdentity({ data, onChange }: Props) {
             placeholder="+225 0700000000"
             value={data.phone}
             onChange={(e) => onChange("phone", e.target.value)}
-            className="input-field"
+            className="field-input"
           />
         </Field>
 
-        <div className="mt-6 pt-5 border-t border-white/10">
-          <p className="text-sm font-semibold text-white/70 mb-4">Personne à prévenir en cas d'urgence</p>
+        <div className="pt-4 mt-2 border-t border-gray-100">
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">
+            Personne à prévenir en cas d'urgence
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Field label="Nom complet">
               <input
@@ -70,7 +66,7 @@ export default function StepIdentity({ data, onChange }: Props) {
                 placeholder="TRAORÉ Marie"
                 value={data.emergencyName}
                 onChange={(e) => onChange("emergencyName", e.target.value)}
-                className="input-field"
+                className="field-input"
               />
             </Field>
             <Field label="Téléphone">
@@ -79,7 +75,7 @@ export default function StepIdentity({ data, onChange }: Props) {
                 placeholder="+225 0700000000"
                 value={data.emergencyPhone}
                 onChange={(e) => onChange("emergencyPhone", e.target.value)}
-                className="input-field"
+                className="field-input"
               />
             </Field>
           </div>
@@ -87,24 +83,19 @@ export default function StepIdentity({ data, onChange }: Props) {
       </div>
 
       <style>{`
-        .input-field {
+        .field-input {
           width: 100%;
-          background: rgba(255,255,255,0.05);
-          border: 1px solid rgba(255,255,255,0.12);
-          border-radius: 0.75rem;
-          padding: 0.625rem 0.875rem;
-          color: white;
-          font-size: 0.9rem;
+          background: white;
+          border: 1px solid #e5e7eb;
+          border-radius: 0.375rem;
+          padding: 0.5rem 0.75rem;
+          color: #111827;
+          font-size: 0.875rem;
           outline: none;
-          transition: border-color 0.2s, background 0.2s;
+          transition: border-color 0.15s;
         }
-        .input-field::placeholder {
-          color: rgba(147,197,253,0.35);
-        }
-        .input-field:focus {
-          border-color: rgba(96,165,250,0.6);
-          background: rgba(255,255,255,0.08);
-        }
+        .field-input::placeholder { color: #d1d5db; }
+        .field-input:focus { border-color: #6b7280; box-shadow: 0 0 0 2px rgba(107,114,128,0.1); }
       `}</style>
     </div>
   );
@@ -113,9 +104,9 @@ export default function StepIdentity({ data, onChange }: Props) {
 function Field({ label, required, children }: { label: string; required?: boolean; children: React.ReactNode }) {
   return (
     <div>
-      <label className="block text-sm font-medium text-blue-200/80 mb-1.5">
+      <label className="block text-sm font-medium text-gray-700 mb-1.5">
         {label}
-        {required && <span className="text-red-400 ml-1">*</span>}
+        {required && <span className="text-gray-400 ml-1 font-normal">*</span>}
       </label>
       {children}
     </div>
